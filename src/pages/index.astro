@@ -29,8 +29,8 @@ const bothEmpty = writeups.length === 0 && graveyard.length === 0;
     </div>
 
     <h1>
-      Experiments that get better<br />
-      as <em>compute scales.</em>
+      Experiments that scale<br />
+      with compute, <em>in public.</em>
     </h1>
 
     <p class="lead">
@@ -79,9 +79,10 @@ const bothEmpty = writeups.length === 0 && graveyard.length === 0;
             </div>
             <p class="obsession-quote">{site.obsession}</p>
           </div>
-          <div class="obsession-foot">
-            <span>one experiment at a time</span>
-            <span>public by default</span>
+          <div class="obsession-chips" aria-label="Active tools">
+            {site.obsessionTools.map((tool) => (
+              <span class="tool-chip">{tool}</span>
+            ))}
           </div>
         </div>
       </div>

@@ -2,15 +2,23 @@
 export const site = {
   name: "Tiago Benedetto",
   handle: "tiago.benedetto",
-  title: "Tiago Benedetto — experiments that scale with compute",
+  title: "Tiago Benedetto — experiments that scale with compute, in public",
   description:
     "An open logbook of timeboxed experiments in physical AI, GPU compute, and autonomous agents. Built in public from Montevideo.",
   location: "Montevideo, Uruguay",
   shortLocation: "Montevideo, UY",
   intro:
-    "Computer engineering student at FIng (UdelaR), co-founder of Adven, and AI/ML engineer at KSI Vision, where I build and own production computer vision systems end to end. This is my open logbook: timeboxed experiments built in public, each chosen because it gets stronger as compute gets cheaper and faster.",
+    "I build production computer vision at KSI Vision (rewrote core services in Rust, cutting cloud spend 50%+) and co-founded Adven, an AI real estate CRM with paying customers in LATAM. This is my open logbook: one timeboxed experiment at a time, each chosen because it scales with compute.",
   obsession:
-    "Turning plain phone video into navigable 3D worlds, and building autonomous agents that earn enough to pay for their own tokens.",
+    "Two bets riding the same compute curve: turning plain phone video into 3D worlds, and agents that earn enough to pay for their own tokens.",
+  obsessionTools: [
+    "PyTorch",
+    "Rust",
+    "Kafka",
+    "Qdrant",
+    "gsplat",
+    "Claude Code",
+  ],
   social: [
     { label: "X", url: "https://x.com/tiagobenede" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/tiago-benedetto/" },
@@ -21,9 +29,8 @@ export const site = {
 export const now = {
   experiment: "0x01",
   week: 1,
-  focus:
-    "Building the baseline pipeline: raw phone video → Gaussian splat on a single rented GPU, measuring minutes-to-splat.",
-  next: "Profile the training loop to isolate and attack the first GPU bottleneck.",
+  focus: "Phone video → Gaussian splat baseline on one rented GPU.",
+  next: "Profile the training loop; kill the first GPU bottleneck.",
   updated: "2026-11-30",
 };
 
