@@ -11,7 +11,9 @@ const all = (await getCollection("experiments")).sort((a, b) =>
 );
 const active = all.filter((e) => e.data.status !== "killed");
 const graveyard = all.filter((e) => e.data.status === "killed");
-const nowExp = all.find((e) => e.data.id === now.experiment);
+const nowExps = now.experiments
+  .map((id) => all.find((e) => e.data.id === id))
+  .filter((e): e is (typeof all)[number] => Boolean(e));
 const allLogs = (await getCollection("log")).sort(
   (a, b) => +b.data.date - +a.data.date
 );
@@ -55,13 +57,14 @@ const bothEmpty = writeups.length === 0 && graveyard.length === 0;
           <dl class="now-grid">
             <dt>active</dt>
             <dd>
-              {nowExp ? (
-                <a href={`/experiments/${nowExp.data.id}`}>
-                  {nowExp.data.id} · {nowExp.data.title}
-                </a>
-              ) : (
-                now.experiment
-              )}
+              {nowExps.map((exp, i) => (
+                <>
+                  {i > 0 && " · "}
+                  <a href={`/experiments/${exp.data.id}`}>
+                    {exp.data.id} {exp.data.title}
+                  </a>
+                </>
+              ))}
             </dd>
             <dt>focus</dt>
             <dd>{now.focus}</dd>

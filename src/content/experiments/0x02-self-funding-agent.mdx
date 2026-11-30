@@ -2,28 +2,30 @@
 id: "0x02"
 title: "Self-Funding Agent"
 tagline: "An autonomous agent that earns at least enough to pay for its own tokens."
-status: "planned"
-tags: ["agents", "autonomy", "economics"]
+status: "running"
+tags: ["agents", "autonomy", "economics", "real-estate"]
 hypothesis: "A narrow autonomous agent can deliver something genuinely useful and cover its own inference bill."
 computeHook: "Token prices drop while model capability climbs, pushing the revenue-to-cost ratio upward on its own."
 metric: "Revenue ÷ token cost (goal: ≥ 1.0)."
 killCriteria: "No first paying customer by week 6, or the revenue-to-cost ratio stalls below 0.2."
 timebox: "6 weeks"
+started: 2026-11-30
 ---
 
 ## Why
 
 Inspired by the idea of autonomous companies: a small system overseen by a human board that earns the right to keep running as long as it pays for its own compute.
 
-## Candidate business models
+## Locked v1 bet: Montevideo real estate scout
 
-- **Automated niche report:** a weekly Uruguay real estate market digest on a low-friction subscription.
-- **Paid micro-API:** structured data extracted from messy property listings, billed per request.
-- **Open-source bounties:** an agent scoped to reproduce, fix, and submit PRs for paid issues.
+Standalone brand (working name: **Kora** or **Adda**), adjacent to Adven:
 
-No trading—at least not as a first bet.
+- **Scope:** Montevideo rentals and sales across MercadoLibre, InfoCasas, Casas y Más, and RE/MAX—deduplicated into one clean feed (evaluating self-hosted Firecrawl for ingestion).
+- **Proactive + multimodal:** Remembers hard filters and soft taste (*"too dark"*, *"real backyard"*), answers photo questions on demand via cheap VLM calls (target ≤US$0.50–1/user/mo), and pings users when high-fit listings or price drops appear.
+- **Delivery:** Core engine built first as an **MCP server** (Week 1) for fast iteration, shipping to buyers and brokers on **WhatsApp Cloud API** (Telegram cut—Uruguay runs on WhatsApp).
+- **Pricing:** One-time **90-day B2C search pass** (simple checkout matching active search timelines) plus **B2B agency seats**.
 
 ## Guardrails
 
 - Hard spending cap enforced in code (US$30–50/month).
-- Every run, cost, and dollar earned logged publicly.
+- Per-user token-cost ledger built in from day one; every run, cost, and dollar earned logged publicly.

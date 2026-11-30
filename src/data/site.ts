@@ -8,7 +8,7 @@ export const site = {
   location: "Montevideo, Uruguay",
   shortLocation: "Montevideo, UY",
   intro:
-    "I build production computer vision at KSI Vision (rewrote core services in Rust, cutting cloud spend 50%+) and co-founded Adven, an AI real estate CRM with paying customers in LATAM. This is my open logbook: one timeboxed experiment at a time, each chosen because it scales with compute.",
+    "I build production computer vision at KSI Vision (rewrote core services in Rust, cutting cloud spend 50%+) and co-founded Adven, an AI real estate CRM with paying customers in LATAM. This is my open logbook: timeboxed experiments built in public, each chosen because it scales with compute.",
   obsession:
     "Two bets riding the same compute curve: turning plain phone video into 3D worlds, and agents that earn enough to pay for their own tokens.",
   obsessionTools: [
@@ -27,10 +27,11 @@ export const site = {
 };
 
 export const now = {
-  experiment: "0x01",
+  experiments: ["0x01", "0x02"],
   week: 1,
-  focus: "Phone video → Gaussian splat baseline on one rented GPU.",
-  next: "Profile the training loop; kill the first GPU bottleneck.",
+  focus:
+    "0x01: scaffolded splat-speedrun for EC2 g5.2xlarge (A10G). 0x02: locked Montevideo WhatsApp real estate scout scope.",
+  next: "Record 2 test phone clips for 0x01 baseline; pick 0x02 brand (Kora vs. Adda) and scaffold Week 1 MCP server.",
   updated: "2026-11-30",
 };
 

@@ -16,9 +16,16 @@ started: 2026-11-30
 
 I tried Gaussian Splatting before for real estate virtual tours and didn't stick with it. My bet is that the product framing was wrong, not the underlying tech. This time the question is purely technical: starting from a normal phone video, how fast and how sharp can reconstruction get on modest hardware?
 
+## Week 1 stack & baseline target
+
+- **Hardware:** AWS EC2 `g5.2xlarge` (1× NVIDIA A10G 24 GB), stopped when idle with a 45-minute auto-shutdown watchdog.
+- **Pipeline (`splat-speedrun`):** `ffmpeg` CFR/HDR-safe windowed blur filter → COLMAP SIFT-GPU + `global_mapper` (merged GLOMAP) → Apache-2.0 `gsplat` MCMC (`fused-ssim` + bilateral grid) → `.spz` / `.sog` export.
+- **Target to beat:** AWS Splat Toolbox reference baseline (~20–80 min/job on A10G).
+- **Test scenes:** Two fixed raw phone clips (`object_orbit` and `room_corner`).
+
 ## Plan
 
-1. **Week 1:** Build the end-to-end baseline (`video → frames → camera poses → splat`) on a single rented GPU and benchmark every stage.
+1. **Week 1:** Run the end-to-end baseline (`video → frames → camera poses → splat`) on EC2 `g5.2xlarge` and time every stage.
 2. **Week 2:** Profile the training loop and attack the single biggest bottleneck, putting GPGPU fundamentals to work.
 3. **Week 3:** Benchmark against a modern feed-forward reconstruction model, then decide: double down or send it to the graveyard.
 
