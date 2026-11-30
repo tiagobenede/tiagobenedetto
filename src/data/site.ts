@@ -30,8 +30,8 @@ export const now = {
   experiments: ["0x01", "0x02"],
   week: 1,
   focus:
-    "0x01: scaffolded splat-speedrun for EC2 g5.2xlarge (A10G). 0x02: locked Montevideo WhatsApp real estate scout scope.",
-  next: "Record 2 test phone clips for 0x01 baseline; pick 0x02 brand (Kora vs. Adda) and scaffold Week 1 MCP server.",
+    "0x01: first timed baseline on EC2 g5.2xlarge (A10G). 0x02: unit economics verified ($0.12–0.17 VLM/pass); finalizing Adda (~$U 890–990 pass).",
+  next: "Record 2 phone clips for 0x01; scaffold 0x02 TS monorepo (MCP stdio + pgvector + InfoCasas HTTP + MeLi Firecrawl).",
   updated: "2026-11-30",
 };
 
