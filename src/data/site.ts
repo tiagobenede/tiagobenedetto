@@ -30,8 +30,8 @@ export const now = {
   experiments: ["0x01", "0x02"],
   week: 1,
   focus:
-    "0x01: first timed baseline on EC2 g5.2xlarge (A10G). 0x02 (Adda): production server verified (5/5 smoke tests) — Remote HTTP MCP (12 tools), autonomous worker, WhatsApp + MercadoPago US$10 pass.",
-  next: "Record 2 phone clips for 0x01; deploy Adda to AWS Lightsail (mcp.holaadda.com) + wire Meta WhatsApp & MercadoPago keys for first beta users.",
+    "0x01: first timed baseline on EC2 g5.2xlarge (A10G). 0x02 (Ada): top-10 Montevideo barrio backfill complete — 1,743 canonical listings, 53 cross-portal clusters, $0.0211 total spend.",
+  next: "Record 2 phone clips for 0x01; deploy Ada to AWS Lightsail (mcp.holaada.com) + wire WhatsApp Cloud API (+598 eSIM) & MercadoPago US$10 pass.",
   updated: "2026-11-30",
 };
 
