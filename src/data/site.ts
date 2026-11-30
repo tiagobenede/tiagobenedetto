@@ -30,8 +30,8 @@ export const now = {
   experiments: ["0x01", "0x02"],
   week: 1,
   focus:
-    "0x01: first timed baseline on EC2 g5.2xlarge (A10G). 0x02: unit economics verified ($0.12–0.17 VLM/pass); finalizing Adda (~$U 890–990 pass).",
-  next: "Record 2 phone clips for 0x01; scaffold 0x02 TS monorepo (MCP stdio + pgvector + InfoCasas HTTP + MeLi Firecrawl).",
+    "0x01: first timed baseline on EC2 g5.2xlarge (A10G). 0x02 (Adda): local MVP running — 42 live InfoCasas listings ($0), 8-tool MCP server, budget caps wired ($0.00 spent).",
+  next: "Record 2 phone clips for 0x01; run first live VLM photo Q&A benchmark on Adda, add Casas y Más dedup & test Firecrawl Cloud on MeLi.",
   updated: "2026-11-30",
 };
 
