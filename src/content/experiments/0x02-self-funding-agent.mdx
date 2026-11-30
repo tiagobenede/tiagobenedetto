@@ -10,33 +10,37 @@ metric: "Revenue ÷ token cost (goal: ≥ 1.0)."
 killCriteria: "No first paying customer by week 6, or the revenue-to-cost ratio stalls below 0.2."
 timebox: "6 weeks"
 started: 2026-11-30
+url: "https://holaada.com"
 ---
 
 ## Why
 
 Inspired by the idea of autonomous companies: a small system overseen by a human board that earns the right to keep running as long as it pays for its own compute.
 
-## Locked v1 bet: Ada (`holaada.com`) — Montevideo real estate scout
+## Locked v1 bet: Ada ([holaada.com](https://holaada.com)) — Montevideo real estate scout
 
 Standalone brand, adjacent to Adven:
 
-- **Scope:** Bulk Montevideo discovery runs on **InfoCasas** (39,962 listings via `$0` direct HTTP) + **Casas y Más** (~22k listings via `$0` local Firecrawl/Playwright), plus on-demand `ada_ingest_url` for individual user-pasted MercadoLibre links and future Adven agency opt-in feeds (zero PII stored, Ley 18.331).
+- **Scope:** Bulk Montevideo discovery runs on **InfoCasas** (39,962 listings via `$0` direct HTTP) + **Casas y Más** (~22k listings via `$0` Playwright Chromium in Docker), plus on-demand `ada_ingest_url` for individual user-pasted MercadoLibre links and future Adven agency opt-in feeds (zero PII stored, Ley 18.331).
 - **Proactive + multimodal:** Remembers hard filters and soft taste (*"too dark"*, *"real backyard"*), runs lazy on-demand VLM photo Q&A, re-embeds visual profiles into `pgvector` for semantic recall, computes pure-SQL peer-cohort medians + GPS Rambla distance, and sends proactive WhatsApp alerts with quiet hours (`21–09h UY`).
-- **Delivery:** TypeScript monorepo (`packages/core` + `apps/server` + Postgres/`pgvector`), exposing a **Remote Streamable HTTP MCP** (`mcp.holaada.com`, 12 zero-backend-LLM tools for a Free-in-Claude funnel) alongside an **autonomous background worker** + **WhatsApp Cloud API** + **MercadoPago UY Checkout Pro**.
+- **Delivery:** TypeScript monorepo (`packages/core` + `apps/server` + `apps/web` + Postgres/`pgvector`), running live on a single AWS Lightsail 4 GB box behind Caddy HTTPS (`$24/mo` from AWS credits) with GitHub Actions auto-deploy on push to `main`:
+  - Landing: [holaada.com](https://holaada.com)
+  - OAuth 2.1 Remote Streamable HTTP MCP (12 zero-backend-LLM tools): [mcp.holaada.com](https://mcp.holaada.com)
+  - Autonomous background worker + WhatsApp Cloud API + MercadoPago UY Checkout Pro
 - **Pricing:** One-time **US$10 90-day B2C search pass** (capped at 60 WhatsApp templates) plus **B2B agency seats** (bank transfer / dLocal Go).
 
 ## Week 1 progress & live ledger
 
-- **Top-10 Montevideo barrio backfill complete (0 errors):** Ingested **1,868** portal rows into **1,743** deduplicated canonical listings across 10 core barrios—**110 total duplicates merged** (**53 cross-portal** InfoCasas + Casas y Más clusters).
+- **Live on public HTTPS (AWS Lightsail):** Both [holaada.com](https://holaada.com) (Next.js landing, HTTP/2 `200`) and [mcp.holaada.com](https://mcp.holaada.com) (OAuth 2.1 discovery + `/health` + 12 MCP tools, Let's Encrypt TLS via Caddy) are live. Both InfoCasas (direct HTTP) and Casas y Más (Playwright Chromium in Docker) passed live from AWS with **zero blocks** (`138` fetched, `15` net-new canonical, `2` dupes merged, `0` errors, `$0` scraping cost), bringing the live catalog to **1,758+ Montevideo listings**.
+- **Top-10 Montevideo barrio backfill (0 errors):** Initial backfill ingested **1,868** portal rows into **1,743** deduplicated canonical listings across 10 core barrios—**110 total duplicates merged** (**53 cross-portal** InfoCasas + Casas y Más clusters).
 - **Live pure-SQL apartment medians (`$0`):** Carrasco `US$4,552/m²` (rent `$U 97,325`, GC `$U 16,620`) · Punta Carretas `US$4,077/m²` (`$U 55,250`) · Malvín `US$3,491/m²` (`$U 33,500`) · Pocitos `US$3,440/m²` (`$U 33,950`, GC `$U 8,000`) · Parque Rodó `US$3,321/m²` · Buceo `US$3,292/m²` · Cordón `US$3,058/m²` (`$U 27,000`, GC `$U 4,500`) · La Blanqueada `US$2,980/m²` · Tres Cruces `US$2,945/m²` · Centro `US$2,673/m²` (`$U 24,250`).
-- **Production server verified (5/5 smoke tests green):** Remote Streamable HTTP MCP (`/` & `/mcp`, 12 tools), autonomous worker (InfoCasas every 15m + Casas y Más every 60m, logged to `worker_runs`), WhatsApp Cloud API, MercadoPago UY US$10 pass, and AWS Lightsail 4 GB deploy stack behind Caddy HTTPS (`$24/mo` flat covered by AWS credits).
 - **Pocitos VLM photo benchmark:** Inspecting **143 real photos** via VLM cost **`$0.0149`** (`~$0.0015/listing`)—catching bathroom ceiling dampness and contrafrente low light on a Benito Blanco unit and auto-demoting it. Cached photo Q&A cited exact photo numbers (`#13` patio/parrillero, `#15` dampness) at **`$0.00038/question`**.
 - **Empirical scraping block:** MercadoLibre search pages return a CAPTCHA gate (`Seguridad — Mercado Libre`) even via Firecrawl Cloud stealth + UY proxy—so bulk discovery skips MeLi search crawling and only ingests individual user-pasted URLs.
 - **Public ledger:** **`$0.0211`** cumulative token spend (1,743 embeddings + 143 VLM photos + Q&A + voice note) · **`$0.00`** revenue.
 
 ## Unit economics (verified)
 
-- **Ingestion:** InfoCasas (`$0` direct HTTP) + Casas y Más (`$0` local Firecrawl/Playwright); zero paid scraping required for bulk discovery.
+- **Ingestion:** InfoCasas (`$0` direct HTTP) + Casas y Más (`$0` Playwright Chromium in Docker); zero paid scraping required for bulk discovery.
 - **VLM + LLM tokens:** Two-stage lazy VLM profile keeps B2C token spend to **$0.12–$0.17 per 90-day pass**.
 - **WhatsApp Cloud API:** Batched 3×/week Utility digests run **$0.44–$1.34/pass** ($2.89–$3.79 worst case, hard-capped at 60 templates/pass).
 - **Projected monthly burn:** `$7–10/mo` early, `$28–38/mo` live—comfortably under the `$50/mo` cap.
