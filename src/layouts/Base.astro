@@ -1,0 +1,113 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+const pathname = Astro.url.pathname;
+const canonicalUrl = new URL(pathname, Astro.site);
+const isLog = pathname.startsWith("/log");
+const isExperiments = pathname.startsWith("/experiments");
+const isWriteups = pathname.startsWith("/writeups");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#08090c" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav-shell">
+      <div class="nav-pill">
+        <a class="brand" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>tiago<em>.</em>benedetto</span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="/#experiments" aria-current={isExperiments ? "page" : undefined}>experiments</a>
+          <a href="/log" aria-current={isLog ? "page" : undefined}>log</a>
+          <a href="/#writeups" aria-current={isWriteups ? "page" : undefined}>write-ups</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <main id="main-content">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-left">
+          <span class="footer-name">© {new Date().getFullYear()} {site.name}</span>
+          <span class="footer-sep" aria-hidden="true">/</span>
+          <span>{site.location}</span>
+        </div>
+        <div class="footer-links">
+          {site.social.map((s) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              <span>{s.label}</span>
+              <span class="ext-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const nodes = document.querySelectorAll("[data-reveal]");
+        if (!("IntersectionObserver" in window) || nodes.length === 0) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
+        );
+
+        nodes.forEach((node) => {
+          const rect = node.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            node.classList.add("is-visible");
+          } else {
+            node.classList.add("will-reveal");
+            observer.observe(node);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

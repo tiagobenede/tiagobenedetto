@@ -1,0 +1,74 @@
+---
+import Base from "../../layouts/Base.astro";
+import LogList from "../../components/LogList.astro";
+import { getCollection, render } from "astro:content";
+import { fmt } from "../../data/util";
+
+export async function getStaticPaths() {
+  const exps = await getCollection("experiments");
+  return exps.map((e) => ({ params: { slug: e.data.id }, props: { e } }));
+}
+
+const { e } = Astro.props;
+const d = e.data;
+const { Content } = await render(e);
+const logs = (await getCollection("log"))
+  .filter((l) => l.data.experiment === d.id)
+  .sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title={`${d.id} ${d.title} — Tiago Benedetto`} description={d.tagline}>
+  <section class="block hero">
+    <a class="back-link" href="/#experiments">← experiments</a>
+
+    <div class="detail-meta">
+      <span class="hex">{d.id}</span>
+      <span class={`status s-${d.status}`}>{d.status}</span>
+    </div>
+
+    <h1>{d.title}</h1>
+    <p class="lead">{d.tagline}</p>
+
+    <div class="bezel spec-wrap">
+      <div class="bezel-inner">
+        <dl class="spec">
+          <dt>hypothesis</dt>
+          <dd>{d.hypothesis}</dd>
+          <dt>compute hook</dt>
+          <dd>{d.computeHook}</dd>
+          <dt>metric</dt>
+          <dd>{d.metric}</dd>
+          <dt>kill criteria</dt>
+          <dd>{d.killCriteria}</dd>
+          <dt>timebox</dt>
+          <dd>
+            {d.timebox}
+            {d.started && ` · started ${fmt(d.started)}`}
+            {d.ended && ` · ended ${fmt(d.ended)}`}
+          </dd>
+          {d.lesson && (
+            <>
+              <dt>lesson</dt>
+              <dd>{d.lesson}</dd>
+            </>
+          )}
+        </dl>
+      </div>
+    </div>
+
+    <div class="tags">
+      {d.tags.map((t) => <span class="tag">{t}</span>)}
+    </div>
+  </section>
+
+  <section class="block prose" data-reveal>
+    <Content />
+  </section>
+
+  <section class="block" data-reveal>
+    <div class="section-head">
+      <div class="section-label">log · {d.id}</div>
+      <a class="section-link" href="/log">full log →</a>
+    </div>
+    <LogList entries={logs} />
+  </section>
+</Base>

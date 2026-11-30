@@ -1,0 +1,259 @@
+---
+import Base from "../layouts/Base.astro";
+import ExperimentCard from "../components/ExperimentCard.astro";
+import LogList from "../components/LogList.astro";
+import { getCollection } from "astro:content";
+import { site, now, stack, companies } from "../data/site";
+import { fmt } from "../data/util";
+
+const all = (await getCollection("experiments")).sort((a, b) =>
+  a.data.id.localeCompare(b.data.id)
+);
+const active = all.filter((e) => e.data.status !== "killed");
+const graveyard = all.filter((e) => e.data.status === "killed");
+const nowExp = all.find((e) => e.data.id === now.experiment);
+const allLogs = (await getCollection("log")).sort(
+  (a, b) => +b.data.date - +a.data.date
+);
+const log = allLogs.slice(0, 8);
+const writeups = (await getCollection("writeups")).sort(
+  (a, b) => +b.data.date - +a.data.date
+);
+const bothEmpty = writeups.length === 0 && graveyard.length === 0;
+---
+<Base>
+  <section class="block hero">
+    <div class="eyebrow">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>Open logbook · {site.shortLocation}</span>
+    </div>
+
+    <h1>
+      Experiments that get better<br />
+      as <em>compute scales.</em>
+    </h1>
+
+    <p class="lead">
+      I'm <strong>{site.name}</strong>. {site.intro}
+    </p>
+
+    <div class="hero-meta">
+      <span>{all.length} experiments</span>
+      <span class="meta-sep" aria-hidden="true"></span>
+      <span>{allLogs.length} log entries</span>
+      <span class="meta-sep" aria-hidden="true"></span>
+      <span>{writeups.length} write-ups</span>
+    </div>
+
+    <div class="deck" id="now" data-reveal>
+      <div class="bezel">
+        <div class="bezel-inner">
+          <div class="deck-head">
+            <span class="deck-kicker">now · week {now.week}</span>
+            <span class="deck-meta">updated {now.updated}</span>
+          </div>
+          <dl class="now-grid">
+            <dt>active</dt>
+            <dd>
+              {nowExp ? (
+                <a href={`/experiments/${nowExp.data.id}`}>
+                  {nowExp.data.id} · {nowExp.data.title}
+                </a>
+              ) : (
+                now.experiment
+              )}
+            </dd>
+            <dt>focus</dt>
+            <dd>{now.focus}</dd>
+            <dt>next</dt>
+            <dd class="subtle">{now.next}</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="bezel">
+        <div class="bezel-inner obsession-card">
+          <div>
+            <div class="deck-head">
+              <span class="deck-kicker">current.obsession</span>
+            </div>
+            <p class="obsession-quote">{site.obsession}</p>
+          </div>
+          <div class="obsession-foot">
+            <span>one experiment at a time</span>
+            <span>public by default</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experiments" data-reveal>
+    <div class="section-head">
+      <div class="section-label">
+        experiments <span class="section-count">({active.length})</span>
+      </div>
+    </div>
+    <div class="cards-grid">
+      {active.map((e) => <ExperimentCard e={e} />)}
+    </div>
+  </section>
+
+  <section class="block" id="log" data-reveal>
+    <div class="section-head">
+      <div class="section-label">git log --oneline</div>
+      <a class="section-link" href="/log">all entries →</a>
+    </div>
+    <LogList entries={log} />
+  </section>
+
+  {bothEmpty ? (
+    <section class="block" data-reveal>
+      <div class="split-notes">
+        <div class="split-col" id="writeups">
+          <div class="section-head">
+            <div class="section-label">write-ups</div>
+          </div>
+          <div class="empty-box">
+            <span class="empty-code">00 // awaiting wrap-up</span>
+            <p class="empty-text">
+              No write-ups published yet. The first drops when 0x01 finishes.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-col" id="graveyard">
+          <div class="section-head">
+            <div class="section-label">graveyard</div>
+          </div>
+          <div class="empty-box">
+            <span class="empty-code">00 // clean slate</span>
+            <p class="empty-text">
+              Empty for now. Killing weak bets early is part of the method.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <>
+      <section class="block" id="writeups" data-reveal>
+        <div class="section-head">
+          <div class="section-label">
+            write-ups <span class="section-count">({writeups.length})</span>
+          </div>
+        </div>
+        {writeups.length === 0 ? (
+          <div class="empty-box">
+            <span class="empty-code">00 // awaiting wrap-up</span>
+            <p class="empty-text">
+              No write-ups published yet. The first drops when 0x01 finishes.
+            </p>
+          </div>
+        ) : (
+          <div class="log-box">
+            <ul class="log">
+              {writeups.map((w) => (
+                <li>
+                  <span class="hash">{w.data.experiment ?? "—"}</span>
+                  <span class="date">{fmt(w.data.date)}</span>
+                  <span class="entry-title">
+                    <a href={`/writeups/${w.id}`}>{w.data.title}</a>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      <section class="block" id="graveyard" data-reveal>
+        <div class="section-head">
+          <div class="section-label">
+            graveyard · killed experiments & lessons
+          </div>
+        </div>
+        {graveyard.length === 0 ? (
+          <div class="empty-box">
+            <span class="empty-code">00 // clean slate</span>
+            <p class="empty-text">
+              Empty for now. Killing weak bets early is part of the method.
+            </p>
+          </div>
+        ) : (
+          <div class="cards-grid">
+            {graveyard.map((e) => <ExperimentCard e={e} />)}
+          </div>
+        )}
+      </section>
+    </>
+  )}
+
+  <section class="block" id="stack" data-reveal>
+    <div class="section-head">
+      <div class="section-label">stack</div>
+    </div>
+    <div class="stack-list">
+      {stack.map((g) => (
+        <div class="stack-row">
+          <span class="stack-group">{g.group}</span>
+          <div class="stack-items">
+            {g.items.map((i) => (
+              <span class="stack-chip">
+                <strong>{i.name}</strong>
+                <small>{i.note}</small>
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="block" id="companies" data-reveal>
+    <div class="section-head">
+      <div class="section-label">companies</div>
+    </div>
+    <div class="companies-grid">
+      {companies.map((c) =>
+        c.url ? (
+          <a
+            class="co-card"
+            href={c.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="bezel">
+              <div class="bezel-inner">
+                <div class="co-head">
+                  <div class="co-title-wrap">
+                    <span class="co-name">{c.name}</span>
+                    <span class={`co-status ${c.status === "live" ? "is-live" : ""}`}>
+                      {c.status}
+                    </span>
+                  </div>
+                  <span class="arrow-badge" aria-hidden="true">↗</span>
+                </div>
+                <p class="co-note">{c.note}</p>
+              </div>
+            </div>
+          </a>
+        ) : (
+          <div class="bezel">
+            <div class="bezel-inner">
+              <div class="co-head">
+                <div class="co-title-wrap">
+                  <span class="co-name">{c.name}</span>
+                  <span class={`co-status ${c.status === "live" ? "is-live" : ""}`}>
+                    {c.status}
+                  </span>
+                </div>
+              </div>
+              <p class="co-note">{c.note}</p>
+            </div>
+          </div>
+        )
+      )}
+    </div>
+  </section>
+</Base>

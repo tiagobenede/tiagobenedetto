@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import LogList from "../../components/LogList.astro";
+import { getCollection } from "astro:content";
+
+const log = (await getCollection("log")).sort(
+  (a, b) => +b.data.date - +a.data.date
+);
+---
+<Base
+  title="Log — Tiago Benedetto"
+  description="Chronological stream of updates across all experiments."
+>
+  <section class="block hero">
+    <a class="back-link" href="/">← home</a>
+    <h1>Log</h1>
+    <p class="lead">Every milestone, experiment kickoff, and course correction — newest first.</p>
+  </section>
+  <section class="block">
+    <div class="section-head">
+      <div class="section-label">
+        entries <span class="section-count">({log.length})</span>
+      </div>
+    </div>
+    <LogList entries={log} />
+  </section>
+</Base>

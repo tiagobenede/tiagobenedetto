@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import { fmt } from "../../data/util";
+
+export async function getStaticPaths() {
+  const ws = await getCollection("writeups");
+  return ws.map((w) => ({ params: { slug: w.id }, props: { w } }));
+}
+
+const { w } = Astro.props;
+const { Content } = await render(w);
+---
+<Base title={`${w.data.title} — Tiago Benedetto`} description={w.data.summary}>
+  <section class="block hero">
+    <a class="back-link" href="/#writeups">← write-ups</a>
+    <div class="detail-meta">
+      <span class="hex">{fmt(w.data.date)}</span>
+      {w.data.experiment && (
+        <a class="exp" href={`/experiments/${w.data.experiment}`}>
+          {w.data.experiment}
+        </a>
+      )}
+    </div>
+    <h1>{w.data.title}</h1>
+    <p class="lead">{w.data.summary}</p>
+  </section>
+  <section class="block prose">
+    <Content />
+  </section>
+</Base>

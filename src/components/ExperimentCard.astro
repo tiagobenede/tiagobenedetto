@@ -1,0 +1,42 @@
+---
+const { e } = Astro.props;
+const d = e.data;
+const isRunning = d.status === "running";
+---
+<a class={`card-link ${isRunning ? "is-running" : ""}`} href={`/experiments/${d.id}`}>
+  <div class="bezel">
+    <article class="bezel-inner">
+      <div class="card-top">
+        <span class="hex">{d.id}</span>
+        <h3 class="card-title">{d.title}</h3>
+        <div class="card-right">
+          <span class={`status s-${d.status}`}>{d.status}</span>
+          <span class="arrow-badge" aria-hidden="true">↗</span>
+        </div>
+      </div>
+
+      <p class="card-tagline">{d.tagline}</p>
+
+      {d.status === "killed" && d.lesson ? (
+        <div class="card-hook">
+          <b>lesson</b>
+          <span>{d.lesson}</span>
+        </div>
+      ) : (
+        <div class="card-hook">
+          <b>compute hook</b>
+          <span>{d.computeHook}</span>
+        </div>
+      )}
+
+      <div class="card-foot">
+        <div class="tags">
+          {d.tags.map((t: string) => (
+            <span class="tag">{t}</span>
+          ))}
+        </div>
+        <span class="timebox-meta">timebox · {d.timebox}</span>
+      </div>
+    </article>
+  </div>
+</a>

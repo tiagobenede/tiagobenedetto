@@ -1,0 +1,29 @@
+---
+id: "0x02"
+title: "Self-Funding Agent"
+tagline: "An autonomous agent that earns at least enough to pay for its own tokens."
+status: "planned"
+tags: ["agents", "autonomy", "economics"]
+hypothesis: "A narrow autonomous agent can deliver something genuinely useful and cover its own inference bill."
+computeHook: "Token prices drop while model capability climbs, pushing the revenue-to-cost ratio upward on its own."
+metric: "Revenue ÷ token cost (goal: ≥ 1.0)."
+killCriteria: "No first paying customer by week 6, or the revenue-to-cost ratio stalls below 0.2."
+timebox: "6 weeks"
+---
+
+## Why
+
+Inspired by the idea of autonomous companies: a small system overseen by a human board that earns the right to keep running as long as it pays for its own compute.
+
+## Candidate business models
+
+- **Automated niche report:** a weekly Uruguay real estate market digest on a low-friction subscription.
+- **Paid micro-API:** structured data extracted from messy property listings, billed per request.
+- **Open-source bounties:** an agent scoped to reproduce, fix, and submit PRs for paid issues.
+
+No trading—at least not as a first bet.
+
+## Guardrails
+
+- Hard spending cap enforced in code (US$30–50/month).
+- Every run, cost, and dollar earned logged publicly.

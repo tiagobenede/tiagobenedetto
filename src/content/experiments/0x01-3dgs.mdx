@@ -1,0 +1,27 @@
+---
+id: "0x01"
+title: "Splat Speedrun"
+tagline: "From plain phone video to a navigable 3D world, as fast as one cheap GPU allows."
+status: "running"
+tags: ["3dgs", "gpu", "physical-ai", "computer-vision"]
+hypothesis: "A single cheap rented GPU can reconstruct a sharp Gaussian splat from ordinary phone video (no LiDAR) in minutes."
+computeHook: "Reconstruction speed and quality compound with every GPU generation and every new feed-forward model."
+metric: "Minutes from raw phone video to finished splat at a fixed quality threshold (PSNR)."
+killCriteria: "If by week 3 the speed-to-quality curve isn't compelling—or I've lost conviction—it moves to the graveyard with a post-mortem."
+timebox: "3 weeks"
+started: 2026-11-30
+---
+
+## Why
+
+I tried Gaussian Splatting before for real estate virtual tours and didn't stick with it. My bet is that the product framing was wrong, not the underlying tech. This time the question is purely technical: starting from a normal phone video, how fast and how sharp can reconstruction get on modest hardware?
+
+## Plan
+
+1. **Week 1:** Build the end-to-end baseline (`video → frames → camera poses → splat`) on a single rented GPU and benchmark every stage.
+2. **Week 2:** Profile the training loop and attack the single biggest bottleneck, putting GPGPU fundamentals to work.
+3. **Week 3:** Benchmark against a modern feed-forward reconstruction model, then decide: double down or send it to the graveyard.
+
+## Log
+
+Weekly updates appear in `/log` tagged with `0x01`.

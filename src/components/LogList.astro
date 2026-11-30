@@ -1,0 +1,37 @@
+---
+import { fmt, hash } from "../data/util";
+const { entries } = Astro.props;
+---
+{entries.length === 0 ? (
+  <div class="empty-box">
+    <span class="empty-code">00 // empty</span>
+    <p class="empty-text">No entries logged yet.</p>
+  </div>
+) : (
+  <div class="log-box">
+    <ul class="log">
+      {entries.map((l: any) => (
+        <li>
+          <span class="hash">{hash(l.id)}</span>
+          <span class="date">{fmt(l.data.date)}</span>
+          <span class="entry-title">
+            <span>
+              {l.data.url ? (
+                <a href={l.data.url} target="_blank" rel="noopener noreferrer">
+                  {l.data.title}
+                </a>
+              ) : (
+                l.data.title
+              )}
+            </span>
+            {l.data.experiment && (
+              <a class="exp" href={`/experiments/${l.data.experiment}`}>
+                {l.data.experiment}
+              </a>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
