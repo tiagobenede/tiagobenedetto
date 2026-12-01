@@ -722,6 +722,31 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
+.live-domain {
+  color: var(--accent);
+}
+
+.live-pill {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-dim);
+  transition: background-color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.live-pill:hover {
+  background: rgba(108, 229, 168, 0.18);
+  transform: translateY(-1px);
+}
+
 /* Git log stream */
 .log-box {
   border-radius: var(--radius-outer);

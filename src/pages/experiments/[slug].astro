@@ -23,6 +23,17 @@ const logs = (await getCollection("log"))
     <div class="detail-meta">
       <span class="hex">{d.id}</span>
       <span class={`status s-${d.status}`}>{d.status}</span>
+      {d.url && (
+        <a
+          class="live-pill"
+          href={d.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{d.url.replace(/^https?:\/\//, "")}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
     </div>
 
     <h1>{d.title}</h1>
@@ -31,6 +42,16 @@ const logs = (await getCollection("log"))
     <div class="bezel spec-wrap">
       <div class="bezel-inner">
         <dl class="spec">
+          {d.url && (
+            <>
+              <dt>live</dt>
+              <dd>
+                <a href={d.url} target="_blank" rel="noopener noreferrer">
+                  {d.url.replace(/^https?:\/\//, "")} ↗
+                </a>
+              </dd>
+            </>
+          )}
           <dt>hypothesis</dt>
           <dd>{d.hypothesis}</dd>
           <dt>compute hook</dt>

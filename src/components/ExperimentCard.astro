@@ -35,7 +35,14 @@ const isRunning = d.status === "running";
             <span class="tag">{t}</span>
           ))}
         </div>
-        <span class="timebox-meta">timebox · {d.timebox}</span>
+        <span class="timebox-meta">
+          {d.url && (
+            <span class="live-domain">
+              {d.url.replace(/^https?:\/\//, "")} ·{" "}
+            </span>
+          )}
+          timebox · {d.timebox}
+        </span>
       </div>
     </article>
   </div>
