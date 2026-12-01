@@ -30,8 +30,8 @@ export const now = {
   experiments: ["0x01", "0x02"],
   week: 1,
   focus:
-    "0x01: first timed baseline on EC2 g5.2xlarge (A10G). 0x02 (Ada): holaada.com + mcp.holaada.com live on AWS Lightsail (1,758+ MVD listings, OAuth 2.1, $0 live ingestion).",
-  next: "Record 2 phone clips for 0x01; onboard first Ada Claude Connectors beta users + wire Meta WhatsApp Cloud API & MercadoPago US$10 checkout.",
+    "0x01: first timed baseline on EC2 g5.2xlarge (A10G). 0x02 (Ada): shipped MCP v0.3 (7 consumer tools, 4 interactive SEP-1865 UIs) + 3-loop rolling Montevideo sweeper (~61k listings).",
+  next: "Record 2 phone clips for 0x01; wire Meta WhatsApp Cloud API (+598 eSIM) + MercadoPago UY US$10 checkout and onboard first Ada beta users.",
   updated: "2026-11-30",
 };
 
